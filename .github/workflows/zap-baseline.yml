@@ -1,0 +1,57 @@
+name: OWASP ZAP Baseline Scan
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install application dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Start secured Flask application
+        run: |
+          nohup python -m flask \
+            --app secure_app:create_app \
+            run \
+            --host=0.0.0.0 \
+            --port=5001 \
+            > flask.log 2>&1 &
+
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:5001 > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl --fail http://127.0.0.1:5001
+
+          HOST_IP=$(ip -f inet -o addr show docker0 | awk '{print $4}' | cut -d '/' -f 1)
+          echo "TARGET_URL=http://${HOST_IP}:5001" >> "$GITHUB_ENV"
+
+      - name: Run OWASP ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ env.TARGET_URL }}
+          fail_action: "false"
+          allow_issue_writing: "false"
+          artifact_name: zap-baseline-report
