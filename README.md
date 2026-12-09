@@ -57,10 +57,3 @@ separately with `python vulnerable_app.py` and listens only on localhost.
 | Browser hardening | CSP, frame, MIME, and referrer headers | Header regression test |
 | CI security gates | Pytest, Bandit, and pip-audit | GitHub Actions workflow |
 
-## Resume summary
-
-**Python Web Application Security Review** — Tested an intentionally vulnerable
-Flask application for SQL injection, cross-site scripting, insecure credential
-handling, and missing security headers. Remediated the Python code and added
-automated security tests through GitHub Actions.
-
