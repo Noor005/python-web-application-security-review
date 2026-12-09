@@ -9,14 +9,13 @@ educational and must not be deployed or exposed to a network.
 
 ## Findings and remediation
 
-| ID | Severity | Finding | Evidence | Remediation |
-| --- | --- | --- | --- | --- |
-| WEB-01 | High | SQL injection in search and authentication | User-controlled values were inserted into SQL with f-strings. | Replaced dynamic SQL with parameterized queries and added a login-bypass regression test. |
-| WEB-02 | High | Reflected cross-site scripting | The search term was returned through `Markup`, disabling output encoding. | Restored Jinja autoescaping, limited input length, added a CSP, and tested that script tags are encoded. |
-| WEB-03 | High | Plaintext credential storage | The demonstration password was stored and compared as plaintext. | Replaced it with Werkzeug salted password hashing and constant-time verification. |
-| WEB-04 | Medium | Missing browser security headers | Responses omitted CSP, clickjacking, MIME-sniffing, and referrer protections. | Added CSP, `X-Frame-Options`, `X-Content-Type-Options`, and `Referrer-Policy` headers. |
-| WEB-05 | Medium | Hard-coded secret and unsafe debug mode | A fixed Flask secret and debug mode appeared in the vulnerable version. | Generate a high-entropy development secret, support an environment-provided production secret, and disable debug mode. |
-
+| ID | Severity | OWASP Top 10 | CWE | Finding | Remediation |
+| --- | --- | --- | --- | --- | --- |
+| WEB-01 | High | A03:2021 – Injection | CWE-89 | SQL injection in search and authentication queries | Replaced dynamically constructed SQL with parameterized queries and added an authentication-bypass regression test. |
+| WEB-02 | High | A03:2021 – Injection | CWE-79 | Reflected cross-site scripting caused by unencoded user input | Restored Jinja autoescaping, limited input length, added a Content Security Policy, and tested that script tags are encoded. |
+| WEB-03 | High | A02:2021 – Cryptographic Failures | CWE-256 | Plaintext password storage and comparison | Replaced plaintext credentials with salted Werkzeug password hashing and secure verification. |
+| WEB-04 | Medium | A05:2021 – Security Misconfiguration | CWE-693 | Missing browser security headers | Added CSP, X-Frame-Options, X-Content-Type-Options, and Referrer-Policy headers. |
+| WEB-05 | Medium | A02/A05:2021 – Cryptographic Failures and Security Misconfiguration | CWE-798 / CWE-489 | Hard-coded application secret and active debug mode | Replaced the fixed secret with a high-entropy value, supported an environment-provided production secret, and disabled debug mode. |
 ## Validation
 
 - `pytest` verifies security headers, XSS encoding, SQL-injection resistance,
