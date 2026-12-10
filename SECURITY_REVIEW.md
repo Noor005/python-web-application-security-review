@@ -23,11 +23,13 @@ educational and must not be deployed or exposed to a network.
 - `bandit` performs static security analysis against the remediated Python app.
 - `pip-audit` checks the dependency manifest for known vulnerabilities.
 - GitHub Actions executes these controls for every push and pull request.
+- OWASP ZAP performs a baseline dynamic scan against the secured application and
+  uploads the report as a workflow artifact.
 
 ## Residual risk and next steps
 
 This lab demonstrates focused remediations and is not a production-ready
 authentication service. Future work would add CSRF protection, rate limiting,
 centralized audit logging, secrets management, authenticated sessions, and a
-dynamic scan using OWASP ZAP against a disposable test environment.
+tuned authenticated DAST policy for a disposable test environment.
 

@@ -76,6 +76,7 @@ flowchart LR
 - Bandit scans the remediated Python source.
 - pip-audit checks dependencies for known vulnerabilities.
 - GitHub Actions runs security checks on pushes and pull requests.
+- OWASP ZAP performs a baseline dynamic scan against the secured application.
 
 ## 9. Residual risk
 
